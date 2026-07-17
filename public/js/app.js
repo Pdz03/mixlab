@@ -54,7 +54,75 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnGotoMap = document.getElementById('btn-goto-map');
     if(btnGotoMap) {
         btnGotoMap.addEventListener('click', () => {
-            alert('Masuk ke peta level! (Akan diimplementasikan selanjutnya)');
+            UIManager.showScreen('section-map');
+            updateMapUI();
         });
+    }
+
+    // Map: Node Level 1
+    const nodeLevel1 = document.getElementById('node-level1');
+    if(nodeLevel1) {
+        nodeLevel1.addEventListener('click', () => {
+            UIManager.showScreen('section-level1-intro');
+        });
+    }
+
+    // Level 1: Start Video
+    const btnStartVideo = document.getElementById('btn-start-video');
+    if(btnStartVideo) {
+        btnStartVideo.addEventListener('click', () => {
+            UIManager.showScreen('section-level1-video');
+        });
+    }
+
+    // Level 1: Submit Essay
+    const btnSubmitEssay = document.getElementById('btn-submit-essay');
+    if(btnSubmitEssay) {
+        btnSubmitEssay.addEventListener('click', () => {
+            // Optional: validate if textareas are filled
+            UIManager.showScreen('section-level1-game');
+        });
+    }
+
+    // Level 1: Finish Game
+    const btnFinishLevel1 = document.getElementById('btn-finish-level1');
+    if(btnFinishLevel1) {
+        btnFinishLevel1.addEventListener('click', () => {
+            let profile = ProgressManager.loadProfile();
+            if (!profile.completedLevels.includes(1)) {
+                profile.completedLevels.push(1);
+                profile.progress += 25; // Example 25% for level 1
+                localStorage.setItem('userProfile', JSON.stringify(profile));
+                UIManager.updateTopBar(profile);
+            }
+            UIManager.showScreen('section-map');
+            updateMapUI();
+            alert("Selamat! Level 1 selesai. Level 2 sekarang terbuka.");
+        });
+    }
+
+    // Back to Home from Map
+    const btnBackToHome = document.getElementById('btn-back-to-home');
+    if(btnBackToHome) {
+        btnBackToHome.addEventListener('click', () => {
+            UIManager.showScreen('section-pretest-result'); // or onboarding
+        });
+    }
+
+    // Function to update map visually based on progress
+    function updateMapUI() {
+        const profile = ProgressManager.loadProfile();
+        if(profile && profile.completedLevels.includes(1)) {
+            const node2 = document.getElementById('node-level2');
+            node2.classList.remove('node-locked');
+            node2.classList.add('node-active');
+            node2.querySelector('.node-icon').textContent = "2";
+        }
+        if(profile && profile.completedLevels.includes(2)) {
+            const node3 = document.getElementById('node-level3');
+            node3.classList.remove('node-locked');
+            node3.classList.add('node-active');
+            node3.querySelector('.node-icon').textContent = "3";
+        }
     }
 });

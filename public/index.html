@@ -98,7 +98,102 @@
             </div>
         </section>
 
-        <!-- Other sections like Map, Level 1, etc. will go here -->
+        <!-- 5. Map Screen -->
+        <section id="section-map" class="screen hidden" style="max-width: 900px; width: 100%;">
+            <h1 class="mixlab-title" style="font-size: 3rem; margin-bottom: 40px; text-shadow: 3px 3px 0 white, -3px -3px 0 white, 3px -3px 0 white, -3px 3px 0 white, 6px 6px 0 var(--title-shadow);">PETA MISI</h1>
+            <div class="map-container">
+                <div class="map-path"></div>
+                <div class="map-node node-active" id="node-level1" style="bottom: 20%; left: 20%;">
+                    <div class="node-label">Level 1</div>
+                    <div class="node-icon">1</div>
+                </div>
+                <div class="map-node node-locked" id="node-level2" style="bottom: 50%; left: 50%;">
+                    <div class="node-label">Level 2</div>
+                    <div class="node-icon">🔒</div>
+                </div>
+                <div class="map-node node-locked" id="node-level3" style="bottom: 80%; left: 80%;">
+                    <div class="node-label">Level 3</div>
+                    <div class="node-icon">🔒</div>
+                </div>
+            </div>
+            <button id="btn-back-to-home" class="btn-secondary" style="margin-top: 30px;">Kembali ke Profil</button>
+        </section>
+
+        <!-- 6. Level 1 Intro -->
+        <section id="section-level1-intro" class="screen hidden" style="max-width: 900px; width: 100%;">
+            <div class="intro-container">
+                <img src="assets/referensi/object/MIXLAB (4).png" class="teacher-character" alt="Guru" onerror="this.src='assets/referensi/object/MIXLAB.png'">
+                <div class="bubbles">
+                    <div class="speech-bubble orange-outline">
+                        <p>Coba perhatikan beberapa benda di sekitarmu, seperti sendok besi, air putih, garam dapur, udara, dan teh manis. Walaupun semuanya disebut zat, ternyata zat-zat tersebut memiliki susunan yang berbeda. Ada yang tersusun atas satu jenis atom, ada yang terbentuk dari beberapa unsur yang terikat secara kimia, dan ada pula yang merupakan gabungan beberapa zat.</p>
+                        <ul>
+                            <li>Menurutmu, apakah besi, air, dan teh manis termasuk jenis zat yang sama? Apa yang membedakan ketiganya?</li>
+                            <li>Mengapa air disebut senyawa, sedangkan air teh disebut campuran, padahal keduanya sama-sama berbentuk cair?</li>
+                        </ul>
+                    </div>
+                    <div class="speech-bubble cloud-shape">
+                        <p style="color: var(--primary-color);"><strong>Setelah menyelesaikan Level 1, kamu diharapkan mampu:</strong></p>
+                        <ol style="color: var(--primary-color); text-align: left; padding-left: 20px;">
+                            <li>Menjelaskan pengertian unsur, senyawa, dan campuran.</li>
+                            <li>Menyebutkan contoh unsur, senyawa, dan campuran dalam kehidupan sehari-hari.</li>
+                            <li>Membedakan unsur, senyawa, dan campuran berdasarkan zat penyusunnya.</li>
+                            <li>Mengelompokkan benda di sekitar ke dalam unsur, senyawa, atau campuran.</li>
+                        </ol>
+                    </div>
+                    <div class="speech-bubble orange-solid text-center">
+                        <h3 style="font-family: 'Press Start 2P', cursive; margin-bottom: 15px;">MISI MENYIMAK VIDEO</h3>
+                        <p>Simaklah video "Mengenal Unsur, Senyawa dan Campuran" sampai selesai. Selama menonton, <strong>carilah informasi mengenai pengertian, ciri-ciri, dan contoh unsur, senyawa, serta campuran</strong>. Jangan hanya menonton. Catatlah informasi penting yang kamu temukan karena informasi tersebut akan digunakan untuk menyelesaikan misi berikutnya!</p>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-start-video" class="btn-primary" style="margin-top: 20px; float: right;">Mulai Menyimak</button>
+        </section>
+
+        <!-- 7. Level 1 Video & Uraian -->
+        <section id="section-level1-video" class="screen hidden" style="max-width: 900px; width: 100%;">
+            <div class="video-container">
+                <iframe width="100%" height="400" src="https://www.youtube.com/embed/uRfUhWusfHA" title="Mengenal Unsur, Senyawa dan Campuran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            
+            <div class="essay-container pixel-panel" style="margin-top: 20px; text-align: left;">
+                <h3 style="color: var(--primary-purple); margin-bottom: 20px; font-family: 'Press Start 2P', cursive; font-size: 1rem;">Catatan Misi:</h3>
+                
+                <div class="essay-item">
+                    <label>1. Apakah yang dimaksud dengan unsur?</label>
+                    <textarea class="essay-input" placeholder="Tulis jawabanmu di sini..."></textarea>
+                </div>
+                <div class="essay-item">
+                    <label>2. Apakah yang dimaksud dengan senyawa?</label>
+                    <textarea class="essay-input" placeholder="Tulis jawabanmu di sini..."></textarea>
+                </div>
+                <div class="essay-item">
+                    <label>3. Apakah yang dimaksud dengan campuran?</label>
+                    <textarea class="essay-input" placeholder="Tulis jawabanmu di sini..."></textarea>
+                </div>
+                <div class="essay-item">
+                    <label>4. Mengapa air murni digolongkan sebagai senyawa?</label>
+                    <textarea class="essay-input" placeholder="Tulis jawabanmu di sini..."></textarea>
+                </div>
+                <div class="essay-item">
+                    <label>5. Mengapa udara digolongkan sebagai campuran?</label>
+                    <textarea class="essay-input" placeholder="Tulis jawabanmu di sini..."></textarea>
+                </div>
+
+                <div style="text-align: right; margin-top: 20px;">
+                    <button id="btn-submit-essay" class="btn-secondary">Simpan & Lanjut ke Simulasi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Level 1 Game -->
+        <section id="section-level1-game" class="screen hidden" style="max-width: 900px; width: 100%;">
+            <div class="game-container pixel-panel" style="padding: 10px;">
+                <iframe width="100%" height="500" src="https://wordwall.net/id/embed/ec3c3c72b2264c8d8c3683fba29ef8f9?themeId=1&templateId=5&fontStackId=0" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="btn-finish-level1" class="btn-primary">Selesaikan Level 1</button>
+            </div>
+        </section>
     </main>
 
     <script src="js/data/questions.js"></script>
