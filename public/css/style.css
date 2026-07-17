@@ -541,6 +541,51 @@ body {
     border-color: var(--secondary-color);
 }
 
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pixel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+}
+
+.pixel-table th {
+    background-color: #5dade2;
+    color: white;
+    padding: 12px;
+    border: 1px solid #3498db;
+    text-align: center;
+    font-weight: bold;
+}
+
+.pixel-table td {
+    background-color: #aed6f1;
+    padding: 10px;
+    border: 1px solid #3498db;
+    text-align: center;
+}
+
+.table-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #85c1e9;
+    border-radius: 4px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    background-color: #eaf2f8;
+}
+
+.table-input:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: #2e86c1;
+}
+
 .video-container {
     border: 6px solid var(--primary-purple);
     border-radius: 12px;

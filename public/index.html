@@ -183,7 +183,103 @@
                 </div>
 
                 <div style="text-align: right; margin-top: 20px;">
-                    <button id="btn-submit-essay" class="btn-secondary">Simpan & Lanjut ke Simulasi</button>
+                    <button id="btn-to-tables" class="btn-secondary">Lanjut ke Tabel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7.5 Level 1 Tables & Conclusion -->
+        <section id="section-level1-tables" class="screen hidden" style="max-width: 1000px; width: 100%; position: relative;">
+            <img src="assets/referensi/object/MIXLAB.png" class="deco deco-1" alt="Awan Kiri Atas" style="position: absolute; top: -50px; left: -50px; height: 150px; z-index: 5;">
+            
+            <div class="pixel-panel" style="background-color: #0b4f84; padding: 40px; border-radius: 20px; border: none; color: white;">
+                <h2 style="font-family: 'Press Start 2P', cursive; text-align: center; margin-bottom: 20px;">LENGKAPI TABEL BERIKUT</h2>
+                <div class="table-responsive" style="margin-bottom: 50px;">
+                    <table class="pixel-table">
+                        <thead>
+                            <tr>
+                                <th>Jenis Zat</th>
+                                <th>Zat Penyusun</th>
+                                <th>Cara Pemisahan</th>
+                                <th>Contoh</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold;">Unsur</td>
+                                <td><input type="text" id="t1-r1-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r1-c2" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r1-c3" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Senyawa</td>
+                                <td><input type="text" id="t1-r2-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r2-c2" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r2-c3" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Campuran</td>
+                                <td><input type="text" id="t1-r3-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r3-c2" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t1-r3-c3" class="table-input" placeholder="..."></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 style="font-family: 'Press Start 2P', cursive; text-align: center; margin-bottom: 10px;">TANTANGAN KLASIFIKASI</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Kelompokkan benda berikut ke dalam unsur, senyawa, atau campuran:</p>
+                
+                <div class="table-responsive" style="margin-bottom: 40px; border: 4px solid #a355ff; border-radius: 8px; position: relative;">
+                    <table class="pixel-table">
+                        <thead>
+                            <tr>
+                                <th>Benda atau Zat</th>
+                                <th>Jenis Zat</th>
+                                <th>Alasan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: bold;">Besi</td>
+                                <td><input type="text" id="t2-r1-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r1-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Air murni</td>
+                                <td><input type="text" id="t2-r2-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r2-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Udara</td>
+                                <td><input type="text" id="t2-r3-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r3-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Emas</td>
+                                <td><input type="text" id="t2-r4-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r4-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Garam dapur</td>
+                                <td><input type="text" id="t2-r5-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r5-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">Teh manis</td>
+                                <td><input type="text" id="t2-r6-c1" class="table-input" placeholder="..."></td>
+                                <td><input type="text" id="t2-r6-c2" class="table-input" placeholder="..."></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kanan Bawah" style="position: absolute; bottom: -40px; right: -40px; height: 100px; z-index: 10;">
+                </div>
+
+                <div style="background-color: #fff9e6; color: #333; padding: 25px; border-radius: 12px;">
+                    <h3 style="color: #2980b9; margin-bottom: 15px; font-family: 'Inter', sans-serif;">Kesimpulan Level 1. Tuliskan Perbedaan Unsur, Senyawa dan Campuran</h3>
+                    <textarea id="kesimpulan-l1" class="essay-input" placeholder="..." style="min-height: 100px; border-color: #aed6f1; border-width: 2px;"></textarea>
+                    
+                    <button id="btn-submit-tables" class="btn-primary" style="width: 100%; margin-top: 20px; background-color: #5dade2; border: none; font-family: 'Inter', sans-serif; font-weight: bold;">Submit</button>
                 </div>
             </div>
         </section>

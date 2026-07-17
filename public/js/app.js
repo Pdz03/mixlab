@@ -76,11 +76,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Level 1: Submit Essay
-    const btnSubmitEssay = document.getElementById('btn-submit-essay');
-    if(btnSubmitEssay) {
-        btnSubmitEssay.addEventListener('click', () => {
-            // Optional: validate if textareas are filled
+    // Level 1: Submit Essay -> Go to Tables
+    const btnToTables = document.getElementById('btn-to-tables');
+    if(btnToTables) {
+        btnToTables.addEventListener('click', () => {
+            UIManager.showScreen('section-level1-tables');
+        });
+    }
+
+    // Level 1: Submit Tables -> Go to Game
+    const btnSubmitTables = document.getElementById('btn-submit-tables');
+    if(btnSubmitTables) {
+        btnSubmitTables.addEventListener('click', () => {
+            // Save inputs to localStorage
+            const answers = {};
+            document.querySelectorAll('#section-level1-tables input, #section-level1-tables textarea').forEach(el => {
+                answers[el.id] = el.value;
+            });
+            let profile = ProgressManager.loadProfile() || {};
+            profile.level1Answers = answers;
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+
             UIManager.showScreen('section-level1-game');
             
             // Reload iframe to prevent black screen issue on Wordwall canvas due to display: none
