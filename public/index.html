@@ -68,6 +68,11 @@
             </div>
         </section>
 
+        <!-- 8. Level 1 Tables -->
+        <section id="section-level1-tables" class="screen hidden" style="max-width: 1000px; width: 100%; position: relative;">
+            <button id="btn-back-l1-tables" class="btn-back">⬅️</button>
+            <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; color: white; text-shadow: 3px 3px 0 #2980b9, -3px -3px 0 #2980b9, 3px -3px 0 #2980b9, -3px 3px 0 #2980b9;">HASIL PENGAMATAN</h1>
+
         <!-- 3. Pretest -->
         <section id="section-pretest" class="screen hidden" style="max-width: 800px;">
             <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; text-shadow: 2px 2px 0 white, -2px -2px 0 white, 2px -2px 0 white, -2px 2px 0 white, 4px 4px 0 var(--title-shadow);">PRE-TEST</h1>
@@ -98,8 +103,22 @@
             </div>
         </section>
 
+        <!-- 4.5 Main Menu -->
+        <section id="section-main-menu" class="screen hidden" style="max-width: 600px; width: 100%;">
+            <div style="margin-bottom: 20px; text-align: center;">
+                <img src="assets/referensi/object/MIXLAB.png" alt="MixLab Logo" style="height: 150px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">
+            </div>
+            <h1 class="mixlab-title" style="font-size: 3rem; margin-bottom: 30px; text-align: center; text-shadow: 3px 3px 0 white, -3px -3px 0 white, 3px -3px 0 white, -3px 3px 0 white, 6px 6px 0 var(--title-shadow);">MENU UTAMA</h1>
+            <div class="pixel-panel" style="display: flex; flex-direction: column; gap: 20px; padding: 40px;">
+                <button id="btn-menu-map" class="btn-primary" style="font-size: 1.5rem; padding: 20px; background-color: #2ecc71; border-color: #27ae60;">🗺️ Peta Misi</button>
+                <button id="btn-menu-pretest" class="btn-primary" style="font-size: 1.2rem; padding: 15px; background-color: #3498db; border-color: #2980b9;">📝 Ulangi Pre-Test</button>
+                <button id="btn-menu-home" class="btn-primary" style="font-size: 1.2rem; padding: 15px; background-color: #e67e22; border-color: #d35400;">🏠 Ganti Profil (Home)</button>
+            </div>
+        </section>
+
         <!-- 5. Map Screen -->
-        <section id="section-map" class="screen hidden" style="max-width: 900px; width: 100%;">
+        <section id="section-map" class="screen hidden" style="max-width: 900px; width: 100%; position: relative;">
+            <button id="btn-map-back-menu" class="btn-primary" style="position: absolute; top: -20px; left: 0; background-color: #e74c3c; border-color: #c0392b; font-size: 1rem; padding: 10px 20px;">< <span>Kembali ke Menu</span></button>
             <h1 class="mixlab-title" style="font-size: 3rem; margin-bottom: 40px; text-shadow: 3px 3px 0 white, -3px -3px 0 white, 3px -3px 0 white, -3px 3px 0 white, 6px 6px 0 var(--title-shadow);">PETA MISI</h1>
             <div class="map-container">
                 <div class="map-path"></div>
@@ -121,6 +140,7 @@
 
         <!-- 6. Level 1 Intro -->
         <section id="section-level1-intro" class="screen hidden" style="max-width: 1000px; width: 100%; padding: 40px; position: relative;">
+            <button id="btn-back-l1-intro" class="btn-back">⬅️</button>
             <img src="assets/referensi/object/MIXLAB.png" alt="Awan Hiasan" style="position: absolute; top: 0; left: 10px; height: 100px; z-index: 0; opacity: 0.8;">
             <img src="assets/referensi/object/MIXLAB.png" alt="Awan Hiasan" style="position: absolute; bottom: 20px; right: 20px; height: 120px; z-index: 0; opacity: 0.8;">
             <div class="intro-container">
@@ -153,6 +173,7 @@
 
         <!-- 7. Level 1 Video & Uraian -->
         <section id="section-level1-video" class="screen hidden" style="max-width: 1000px; width: 100%; background-color: #237e3d; padding: 40px; border-radius: 20px; border: 8px solid #1c6430; position: relative;">
+            <button id="btn-back-l1-video" class="btn-back">⬅️</button>
             <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kiri Atas" style="position: absolute; top: -30px; left: -30px; height: 100px; z-index: 5;">
             <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kanan Atas" style="position: absolute; top: 100px; right: -40px; height: 120px; z-index: 5;">
             <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: center;">
@@ -289,7 +310,8 @@
         </section>
 
         <!-- 8. Level 1 Game -->
-        <section id="section-level1-game" class="screen hidden" style="max-width: 900px; width: 100%;">
+        <section id="section-level1-game" class="screen hidden" style="max-width: 900px; width: 100%; position: relative;">
+            <button id="btn-back-l1-game" class="btn-back">⬅️</button>
             <div class="game-container pixel-panel" style="padding: 10px;">
                 <iframe width="100%" height="500" src="https://wordwall.net/id/embed/a34ca09001e74f4e980491bc510e113e?themeId=1&templateId=2&fontStackId=0" frameborder="0" allowfullscreen></iframe>
             </div>
@@ -300,7 +322,8 @@
 
         <!-- LEVEL 2 START -->
         <!-- 9. Level 2 Start -->
-        <section id="section-level2-start" class="screen hidden" style="text-align: center;">
+        <section id="section-level2-start" class="screen hidden" style="text-align: center; position: relative;">
+            <button id="btn-back-l2-start" class="btn-back">⬅️</button>
             <div style="margin-bottom: 20px;">
                 <!-- Icon Level 2. Using placeholder or map node image -->
                 <div style="width: 150px; height: 150px; background-color: #f39c12; border: 8px solid white; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 5rem; font-family: 'Press Start 2P', cursive; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">2</div>
@@ -312,6 +335,7 @@
 
         <!-- 10. Level 2 Intro -->
         <section id="section-level2-intro" class="screen hidden" style="max-width: 1000px; width: 100%; padding: 40px; position: relative;">
+            <button id="btn-back-l2-intro" class="btn-back">⬅️</button>
             <div class="intro-container" style="flex-direction: row-reverse;">
                 <img src="assets/referensi/object/guru2.png" class="teacher-character" alt="Guru" style="transform: scaleX(-1);">
                 <div class="bubbles" style="background-color: #f39c12; color: white; border-color: #e67e22; border-radius: 40px; padding: 30px;">
@@ -333,6 +357,7 @@
 
         <!-- 11. Level 2 Objectives & Prediction -->
         <section id="section-level2-prediction" class="screen hidden" style="max-width: 1000px; width: 100%; position: relative;">
+            <button id="btn-back-l2-prediction" class="btn-back">⬅️</button>
             <div class="pixel-panel" style="background-color: white; padding: 40px; border-radius: 20px; border: none; color: #333;">
                 <h2 style="font-family: 'Press Start 2P', cursive; text-align: center; margin-bottom: 30px; color: #e67e22; text-shadow: 2px 2px 0 #f39c12;">TUJUAN LEVEL 2</h2>
                 <div style="margin-bottom: 50px; font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.6; color: #d35400; text-align: left;">
@@ -420,7 +445,8 @@
         </section>
 
         <!-- 12. Level 2 Video -->
-        <section id="section-level2-video" class="screen hidden" style="max-width: 1000px; width: 100%;">
+        <section id="section-level2-video" class="screen hidden" style="max-width: 1000px; width: 100%; position: relative;">
+            <button id="btn-back-l2-video" class="btn-back">⬅️</button>
             <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; color: white; text-shadow: 3px 3px 0 #2980b9;">MISI MENYIMAK PRAKTIKUM</h1>
             
             <div class="pixel-panel" style="background-color: #e0f7fa; padding: 40px; border-radius: 20px; border: 4px solid #81d4fa; color: #333;">
@@ -460,6 +486,7 @@
 
         <!-- 13. Level 2 Evaluation -->
         <section id="section-level2-evaluation" class="screen hidden" style="max-width: 1000px; width: 100%; position: relative;">
+            <button id="btn-back-l2-evaluation" class="btn-back">⬅️</button>
             <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; color: white; text-shadow: 3px 3px 0 #2980b9;">COCOKKAN DENGAN PREDIKSIMU</h1>
             
             <div class="pixel-panel" style="background-color: #e0f7fa; padding: 40px; border-radius: 20px; border: 4px solid #81d4fa; color: #333;">
@@ -523,7 +550,8 @@
         </section>
 
         <!-- 14. Level 2 Games -->
-        <section id="section-level2-games" class="screen hidden" style="width: 100%; max-width: 1200px;">
+        <section id="section-level2-games" class="screen hidden" style="width: 100%; max-width: 1200px; position: relative;">
+            <button id="btn-back-l2-games" class="btn-back">⬅️</button>
             <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 5px; color: white; text-shadow: 3px 3px 0 #2980b9;">TANTANGAN: HOMOGEN ATAU HETEROGEN?</h1>
             <p style="text-align: center; color: white; margin-bottom: 20px; font-family: 'Inter', sans-serif; font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Tentukan apakah campuran tersebut termasuk homogen atau heterogen!</p>
             

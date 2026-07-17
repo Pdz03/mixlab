@@ -6,8 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Skip identity form if already registered
         UIManager.updateTopBar(profile);
         if (profile.pretestScore > 0) {
-            UIManager.showScreen('section-map');
-            updateMapUI();
+            UIManager.showScreen('section-main-menu');
         } else {
             UIManager.showScreen('section-onboarding');
         }
@@ -43,20 +42,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 const updatedProfile = ProgressManager.loadProfile();
                 UIManager.updateTopBar(updatedProfile);
                 
-                // Directly go to map
-                UIManager.showScreen('section-map');
-                updateMapUI();
+                // Go to main menu instead of map directly
+                UIManager.showScreen('section-main-menu');
             });
             engine.start();
         });
     }
 
-    // Go to Map Button
+    // Go to Map Button (From Pretest Result)
     const btnGotoMap = document.getElementById('btn-goto-map');
     if(btnGotoMap) {
         btnGotoMap.addEventListener('click', () => {
+            UIManager.showScreen('section-main-menu'); // Route to Main Menu instead
+        });
+    }
+
+    // Main Menu Listeners
+    const btnMenuMap = document.getElementById('btn-menu-map');
+    if(btnMenuMap) {
+        btnMenuMap.addEventListener('click', () => {
             UIManager.showScreen('section-map');
             updateMapUI();
+        });
+    }
+
+    const btnMenuPretest = document.getElementById('btn-menu-pretest');
+    if(btnMenuPretest) {
+        btnMenuPretest.addEventListener('click', () => {
+            UIManager.showScreen('section-pretest');
+            const engine = new QuizEngine(window.appData.pretestQuestions, 'section-pretest', (score) => {
+                ProgressManager.savePretestScore(score);
+                const updatedProfile = ProgressManager.loadProfile();
+                UIManager.updateTopBar(updatedProfile);
+                UIManager.showScreen('section-main-menu');
+            });
+            engine.start();
+        });
+    }
+
+    const btnMenuHome = document.getElementById('btn-menu-home');
+    if(btnMenuHome) {
+        btnMenuHome.addEventListener('click', () => {
+            ProgressManager.clearProgress();
+            window.location.reload();
+        });
+    }
+
+    const btnMapBackMenu = document.getElementById('btn-map-back-menu');
+    if(btnMapBackMenu) {
+        btnMapBackMenu.addEventListener('click', () => {
+            UIManager.showScreen('section-main-menu');
         });
     }
 
@@ -232,6 +267,30 @@ document.addEventListener('DOMContentLoaded', () => {
             UIManager.showScreen('section-pretest-result'); // or onboarding
         });
     }
+
+    // --- Back Buttons Logic ---
+    const addBackListener = (btnId, targetScreen) => {
+        const btn = document.getElementById(btnId);
+        if(btn) {
+            btn.addEventListener('click', () => {
+                UIManager.showScreen(targetScreen);
+            });
+        }
+    };
+    
+    // Level 1 Backs
+    addBackListener('btn-back-l1-intro', 'section-map');
+    addBackListener('btn-back-l1-video', 'section-level1-intro');
+    addBackListener('btn-back-l1-tables', 'section-level1-video');
+    addBackListener('btn-back-l1-game', 'section-level1-tables');
+
+    // Level 2 Backs
+    addBackListener('btn-back-l2-start', 'section-map');
+    addBackListener('btn-back-l2-intro', 'section-level2-start');
+    addBackListener('btn-back-l2-prediction', 'section-level2-intro');
+    addBackListener('btn-back-l2-video', 'section-level2-prediction');
+    addBackListener('btn-back-l2-evaluation', 'section-level2-video');
+    addBackListener('btn-back-l2-games', 'section-level2-evaluation');
 
     // Function to update map visually based on progress
     function updateMapUI() {
