@@ -3,16 +3,67 @@ document.addEventListener('DOMContentLoaded', () => {
     const profile = ProgressManager.loadProfile();
     
     if (profile) {
-        // Skip identity form if already registered
         UIManager.updateTopBar(profile);
-        if (profile.pretestScore > 0) {
-            UIManager.showScreen('section-main-menu');
+        
+        const lastScreen = ProgressManager.loadCurrentScreen && ProgressManager.loadCurrentScreen();
+        if (lastScreen && lastScreen !== 'section-intro' && document.getElementById(lastScreen)) {
+            UIManager.showScreen(lastScreen);
+            
+            if (lastScreen === 'section-map') {
+                updateMapUI();
+            } else if (lastScreen.includes('game')) {
+                // simple iframe reload
+                const gameSection = document.getElementById(lastScreen);
+                const iframes = gameSection.querySelectorAll('iframe');
+                iframes.forEach(iframe => {
+                    const currentSrc = iframe.src;
+                    iframe.src = '';
+                    iframe.src = currentSrc;
+                });
+            }
         } else {
-            UIManager.showScreen('section-onboarding');
+            UIManager.showScreen('section-intro');
+        }
+        
+        const form = document.getElementById('identity-form');
+        const summary = document.getElementById('profile-summary');
+        if (form) form.classList.add('hidden');
+        if (summary) {
+            summary.classList.remove('hidden');
+            document.getElementById('summary-nama').textContent = profile.nama;
+            document.getElementById('summary-kelas').textContent = profile.kelas;
+            document.getElementById('summary-absen').textContent = profile.absen;
         }
     } else {
         // Show identity form
         UIManager.showScreen('section-intro');
+        const form = document.getElementById('identity-form');
+        const summary = document.getElementById('profile-summary');
+        if (form) form.classList.remove('hidden');
+        if (summary) summary.classList.add('hidden');
+    }
+
+    // New Listeners for Home Page Profile Summary
+    const btnContinueJourney = document.getElementById('btn-continue-journey');
+    if (btnContinueJourney) {
+        btnContinueJourney.addEventListener('click', () => {
+            const p = ProgressManager.loadProfile();
+            if (p && p.pretestScore > 0) {
+                UIManager.showScreen('section-main-menu');
+            } else {
+                UIManager.showScreen('section-onboarding');
+            }
+        });
+    }
+
+    const btnResetProfile = document.getElementById('btn-reset-profile');
+    if (btnResetProfile) {
+        btnResetProfile.addEventListener('click', () => {
+            if (confirm("Apakah kamu yakin ingin mereset semua progres belajarmu?")) {
+                ProgressManager.clearProgress();
+                window.location.reload();
+            }
+        });
     }
 
     // Identity Form Submit
@@ -83,8 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnMenuHome = document.getElementById('btn-menu-home');
     if(btnMenuHome) {
         btnMenuHome.addEventListener('click', () => {
-            ProgressManager.clearProgress();
-            window.location.reload();
+            UIManager.showScreen('section-intro');
         });
     }
 

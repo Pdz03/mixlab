@@ -11,6 +11,10 @@ const UIManager = {
         if (target) {
             target.classList.remove('hidden');
             target.classList.add('active');
+            
+            if (window.ProgressManager && typeof window.ProgressManager.saveCurrentScreen === 'function') {
+                window.ProgressManager.saveCurrentScreen(screenId);
+            }
         }
     },
 

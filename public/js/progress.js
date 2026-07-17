@@ -31,6 +31,15 @@ const ProgressManager = {
 
     clearProgress() {
         localStorage.removeItem('kolusiProgress');
+        localStorage.removeItem('kolusiCurrentScreen');
+    },
+
+    saveCurrentScreen(screenId) {
+        localStorage.setItem('kolusiCurrentScreen', screenId);
+    },
+
+    loadCurrentScreen() {
+        return localStorage.getItem('kolusiCurrentScreen');
     }
 };
 
