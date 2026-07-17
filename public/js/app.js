@@ -82,6 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmitEssay.addEventListener('click', () => {
             // Optional: validate if textareas are filled
             UIManager.showScreen('section-level1-game');
+            
+            // Reload iframe to prevent black screen issue on Wordwall canvas due to display: none
+            const gameSection = document.getElementById('section-level1-game');
+            const iframe = gameSection.querySelector('iframe');
+            if(iframe) {
+                const currentSrc = iframe.src;
+                iframe.src = '';
+                iframe.src = currentSrc;
+            }
         });
     }
 
