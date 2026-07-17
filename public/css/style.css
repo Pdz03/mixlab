@@ -389,3 +389,145 @@ body {
     50% { transform: translateY(-15px); }
     100% { transform: translateY(0); }
 }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    #app-container {
+        padding: 10px;
+    }
+
+    .pixel-panel {
+        padding: 20px 15px;
+        border-width: 4px;
+    }
+
+    .pixel-panel::before,
+    .pixel-panel::after {
+        width: 15px;
+        height: 15px;
+        border-width: 4px;
+    }
+
+    .mixlab-title {
+        font-size: 2rem !important;
+        letter-spacing: 1px;
+        text-shadow: 
+            1px 1px 0 white, 
+            -1px -1px 0 white, 
+            1px -1px 0 white, 
+            -1px 1px 0 white, 
+            0px 1px 0 white,
+            1px 0px 0 white,
+            -1px 0px 0 white,
+            0px -1px 0 white,
+            3px 3px 0 var(--title-shadow) !important;
+    }
+
+    .sub-title {
+        font-size: 0.65rem;
+        margin-bottom: 20px;
+        padding: 8px;
+        border-width: 3px;
+    }
+
+    .pixel-panel h2 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    .pixel-panel p {
+        font-size: 0.75rem;
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        font-size: 0.75rem;
+    }
+
+    .form-group input {
+        padding: 12px;
+        font-size: 0.8rem;
+        border-width: 3px;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 12px 20px;
+        font-size: 0.8rem;
+        border-width: 4px;
+        width: 100%;
+    }
+    
+    .btn-primary::before, .btn-secondary::before {
+        height: 4px;
+        top: -4px;
+    }
+
+    /* Top Bar */
+    #top-bar {
+        padding: 10px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .user-info span {
+        margin-right: 10px;
+        font-size: 0.7rem;
+    }
+
+    .progress-info {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.75rem;
+    }
+
+    .progress-bar {
+        width: calc(100% - 100px);
+        height: 15px;
+        border-width: 2px;
+    }
+
+    /* Quiz Panel */
+    .quiz-panel {
+        max-height: 85vh;
+    }
+    
+    .quiz-header span {
+        font-size: 1rem !important;
+    }
+
+    .option-btn {
+        padding: 15px;
+        font-size: 0.7rem;
+        border-width: 3px;
+    }
+
+    /* Decorations (Scale down to avoid clutter) */
+    .deco-1 {
+        height: 60px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .deco-2 {
+        height: 180px;
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .deco-3 {
+        height: 120px;
+        bottom: 15px;
+        right: 10px;
+    }
+
+    .deco-4 {
+        height: 200px;
+        width: 100%;
+        left: 0;
+        bottom: 0;
+        object-position: center bottom;
+    }
+}
+
