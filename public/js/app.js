@@ -6,8 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Skip identity form if already registered
         UIManager.updateTopBar(profile);
         if (profile.pretestScore > 0) {
-            UIManager.showScreen('section-pretest-result');
-            document.getElementById('pretest-score').textContent = profile.pretestScore;
+            UIManager.showScreen('section-map');
+            updateMapUI();
         } else {
             UIManager.showScreen('section-onboarding');
         }
@@ -43,8 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const updatedProfile = ProgressManager.loadProfile();
                 UIManager.updateTopBar(updatedProfile);
                 
-                document.getElementById('pretest-score').textContent = score;
-                UIManager.showScreen('section-pretest-result');
+                // Directly go to map
+                UIManager.showScreen('section-map');
+                updateMapUI();
             });
             engine.start();
         });

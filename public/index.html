@@ -120,42 +120,45 @@
         </section>
 
         <!-- 6. Level 1 Intro -->
-        <section id="section-level1-intro" class="screen hidden" style="max-width: 900px; width: 100%;">
+        <section id="section-level1-intro" class="screen hidden" style="max-width: 1000px; width: 100%; padding: 40px;">
             <div class="intro-container">
-                <img src="assets/referensi/object/MIXLAB (4).png" class="teacher-character" alt="Guru" onerror="this.src='assets/referensi/object/MIXLAB.png'">
+                <img src="assets/referensi/object/guru.png" class="teacher-character" alt="Guru">
                 <div class="bubbles">
-                    <div class="speech-bubble orange-outline">
+                    <div class="speech-bubble orange-outline" style="border-radius: 20px;">
                         <p>Coba perhatikan beberapa benda di sekitarmu, seperti sendok besi, air putih, garam dapur, udara, dan teh manis. Walaupun semuanya disebut zat, ternyata zat-zat tersebut memiliki susunan yang berbeda. Ada yang tersusun atas satu jenis atom, ada yang terbentuk dari beberapa unsur yang terikat secara kimia, dan ada pula yang merupakan gabungan beberapa zat.</p>
-                        <ul>
+                        <ul style="color: var(--secondary-color); font-weight: bold;">
                             <li>Menurutmu, apakah besi, air, dan teh manis termasuk jenis zat yang sama? Apa yang membedakan ketiganya?</li>
                             <li>Mengapa air disebut senyawa, sedangkan air teh disebut campuran, padahal keduanya sama-sama berbentuk cair?</li>
                         </ul>
                     </div>
-                    <div class="speech-bubble cloud-shape">
-                        <p style="color: var(--primary-color);"><strong>Setelah menyelesaikan Level 1, kamu diharapkan mampu:</strong></p>
-                        <ol style="color: var(--primary-color); text-align: left; padding-left: 20px;">
+                    <div class="speech-bubble cloud-shape" style="background-color: #fff; padding: 30px;">
+                        <p style="color: var(--primary-orange); margin-bottom: 10px;"><strong>Setelah menyelesaikan Level 1, kamu diharapkan mampu:</strong></p>
+                        <ol style="color: var(--primary-orange); text-align: left; padding-left: 20px;">
                             <li>Menjelaskan pengertian unsur, senyawa, dan campuran.</li>
                             <li>Menyebutkan contoh unsur, senyawa, dan campuran dalam kehidupan sehari-hari.</li>
                             <li>Membedakan unsur, senyawa, dan campuran berdasarkan zat penyusunnya.</li>
                             <li>Mengelompokkan benda di sekitar ke dalam unsur, senyawa, atau campuran.</li>
                         </ol>
                     </div>
-                    <div class="speech-bubble orange-solid text-center">
-                        <h3 style="font-family: 'Press Start 2P', cursive; margin-bottom: 15px;">MISI MENYIMAK VIDEO</h3>
-                        <p>Simaklah video "Mengenal Unsur, Senyawa dan Campuran" sampai selesai. Selama menonton, <strong>carilah informasi mengenai pengertian, ciri-ciri, dan contoh unsur, senyawa, serta campuran</strong>. Jangan hanya menonton. Catatlah informasi penting yang kamu temukan karena informasi tersebut akan digunakan untuk menyelesaikan misi berikutnya!</p>
+                    <div class="speech-bubble orange-solid text-center" style="margin-top: 10px;">
+                        <h3 style="font-family: 'Press Start 2P', cursive; margin-bottom: 15px; font-size: 1.2rem;">MISI MENYIMAK VIDEO</h3>
+                        <p style="font-size: 0.95rem;">Simaklah video "Mengenal Unsur, Senyawa dan Campuran" sampai selesai. Selama menonton, <strong>carilah informasi mengenai pengertian, ciri-ciri, dan contoh unsur, senyawa, serta campuran</strong>. Jangan hanya menonton. Catatlah informasi penting yang kamu temukan karena informasi tersebut akan digunakan untuk menyelesaikan misi berikutnya!</p>
                     </div>
                 </div>
             </div>
-            <button id="btn-start-video" class="btn-primary" style="margin-top: 20px; float: right;">Mulai Menyimak</button>
+            <button id="btn-start-video" class="btn-primary" style="margin-top: 20px; float: right; position: relative; z-index: 10;">Mulai Menyimak</button>
         </section>
 
         <!-- 7. Level 1 Video & Uraian -->
-        <section id="section-level1-video" class="screen hidden" style="max-width: 900px; width: 100%;">
-            <div class="video-container">
-                <iframe width="100%" height="400" src="https://www.youtube.com/embed/uRfUhWusfHA" title="Mengenal Unsur, Senyawa dan Campuran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <section id="section-level1-video" class="screen hidden" style="max-width: 1000px; width: 100%; background-color: #237e3d; padding: 40px; border-radius: 20px; border: 8px solid #1c6430;">
+            <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: center;">
+                <div class="video-container" style="flex: 1; max-width: 700px;">
+                    <iframe width="100%" height="400" src="https://www.youtube.com/embed/uRfUhWusfHA" title="Mengenal Unsur, Senyawa dan Campuran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <img src="assets/referensi/object/guru2.png" alt="Guru Menunjuk" style="width: 200px; object-fit: contain;">
             </div>
             
-            <div class="essay-container pixel-panel" style="margin-top: 20px; text-align: left;">
+            <div class="essay-container" style="margin-top: 30px; text-align: left; background-color: #fff9e6; border-radius: 15px; padding: 30px;">
                 <h3 style="color: var(--primary-purple); margin-bottom: 20px; font-family: 'Press Start 2P', cursive; font-size: 1rem;">Catatan Misi:</h3>
                 
                 <div class="essay-item">
@@ -188,7 +191,7 @@
         <!-- 8. Level 1 Game -->
         <section id="section-level1-game" class="screen hidden" style="max-width: 900px; width: 100%;">
             <div class="game-container pixel-panel" style="padding: 10px;">
-                <iframe width="100%" height="500" src="https://wordwall.net/id/embed/ec3c3c72b2264c8d8c3683fba29ef8f9?themeId=1&templateId=5&fontStackId=0" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="500" src="https://wordwall.net/id/resource/116301347/game-level-1" frameborder="0" allowfullscreen></iframe>
             </div>
             <div style="text-align: center; margin-top: 30px;">
                 <button id="btn-finish-level1" class="btn-primary">Selesaikan Level 1</button>
