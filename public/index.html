@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIXLAB - Kolusi Interactive</title>
+    <!-- Referencing Canva's existing fonts if possible, else standard fonts -->
+    <link href="assets/canva/static_font_4.ltr.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Floor Background -->
+    <div class="floor"></div>
+
+    <!-- Top Progress Bar (Persistent after login) -->
+    <header id="top-bar" class="hidden">
+        <div class="user-info">
+            <span id="display-name">Guest</span>
+            <span id="display-absen">00</span>
+            <span id="display-kelas">Unknown</span>
+        </div>
+        <div class="progress-info">
+            <span>Progress: <span id="progress-text">0%</span></span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- 1. Halaman Awal / Welcome & Identity -->
+        <section id="section-intro" class="screen active">
+            <div class="pixel-panel">
+                <!-- Decorative Elements -->
+                <img src="assets/referensi/object/MIXLAB.png" class="deco deco-1" alt="Awan">
+                <img src="assets/referensi/object/MIXLAB (1).png" class="deco deco-2" alt="Karakter Anak">
+                <img src="assets/referensi/object/MIXLAB (2).png" class="deco deco-3" alt="Gelas Lab">
+                <img src="assets/referensi/object/MIXLAB (3).png" class="deco deco-4" alt="Lantai Platform">
+
+                <h1 class="mixlab-title">MIXLAB</h1>
+                <h2 class="sub-title">Misi Eksplorasi Unsur, Senyawa, dan Campuran</h2>
+                <p style="font-weight:bold; margin-bottom: 20px;">Yuk Perkenalkan Dirimu!</p>
+                <form id="identity-form">
+                    <div class="form-group">
+                        <label for="input-nama">Nama Lengkap</label>
+                        <input type="text" id="input-nama" required placeholder="Masukkan nama..." />
+                    </div>
+                    <div class="form-group">
+                        <label for="input-absen">Nomor Absen</label>
+                        <input type="number" id="input-absen" required placeholder="Contoh: 12" />
+                    </div>
+                    <div class="form-group">
+                        <label for="input-kelas">Kelas</label>
+                        <input type="text" id="input-kelas" required placeholder="Contoh: 7A" />
+                    </div>
+                    <button type="submit" class="btn-primary">Mulai Petualangan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. Onboarding / Pengantar -->
+        <section id="section-onboarding" class="screen hidden">
+            <div class="pixel-panel">
+                <h2>Selamat Datang, Detektif Sains!</h2>
+                <p>Supaya ibu guru mengenal kamu, kita kenalan dulu ya... (Oh, sudah!)</p>
+                <p>Sekarang saatnya menguji pengetahuan awalmu sebelum kita masuk ke lab.</p>
+                <button id="btn-start-pretest" class="btn-primary">Mulai Pre-Test</button>
+            </div>
+        </section>
+
+        <!-- 3. Pretest -->
+        <section id="section-pretest" class="screen hidden" style="max-width: 800px;">
+            <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; text-shadow: 2px 2px 0 white, -2px -2px 0 white, 2px -2px 0 white, -2px 2px 0 white, 4px 4px 0 var(--title-shadow);">PRE-TEST</h1>
+            <div class="pixel-panel quiz-panel">
+                <div class="quiz-header">
+                    <span id="pretest-counter" style="font-weight: bold; font-size: 1.2rem;">Soal 1 / 15</span>
+                </div>
+                <div class="quiz-body">
+                    <p id="pretest-question">Loading question...</p>
+                    <div id="pretest-options" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <p id="pretest-feedback" class="hidden"></p>
+                    <button id="btn-next-pretest" class="btn-secondary hidden">Selanjutnya</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Pretest Result -->
+        <section id="section-pretest-result" class="screen hidden">
+            <div class="pixel-panel">
+                <h2>Hasil Pre-Test</h2>
+                <p>Skor kamu: <span id="pretest-score" class="highlight-text">0</span></p>
+                <p>Tidak apa-apa, ini baru permulaan! Mari kita jelajahi level selanjutnya untuk belajar lebih banyak.</p>
+                <button id="btn-goto-map" class="btn-primary">Masuk ke Peta Level</button>
+            </div>
+        </section>
+
+        <!-- Other sections like Map, Level 1, etc. will go here -->
+    </main>
+
+    <script src="js/data/questions.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/quiz-engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
