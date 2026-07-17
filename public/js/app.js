@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!profile.completedLevels.includes(1)) {
                 profile.completedLevels.push(1);
                 profile.progress += 25; // Example 25% for level 1
-                localStorage.setItem('userProfile', JSON.stringify(profile));
+                localStorage.setItem('kolusiProgress', JSON.stringify(profile));
                 UIManager.updateTopBar(profile);
             }
             UIManager.showScreen('section-map');
@@ -126,6 +126,104 @@ document.addEventListener('DOMContentLoaded', () => {
             alert("Selamat! Level 1 selesai. Level 2 sekarang terbuka.");
         });
     }
+
+    // ==========================================
+    // LEVEL 2 LOGIC
+    // ==========================================
+
+    // Map -> Level 2 Start
+    const nodeLevel2 = document.getElementById('node-level2');
+    if(nodeLevel2) {
+        nodeLevel2.addEventListener('click', () => {
+            const profile = ProgressManager.loadProfile() || { completedLevels: [] };
+            if(profile.completedLevels.includes(1)) {
+                UIManager.showScreen('section-level2-start');
+            } else {
+                alert("Selesaikan Level 1 terlebih dahulu!");
+            }
+        });
+    }
+
+    // Level 2 Start -> Intro
+    const btnStartLevel2 = document.getElementById('btn-start-level2');
+    if(btnStartLevel2) {
+        btnStartLevel2.addEventListener('click', () => {
+            UIManager.showScreen('section-level2-intro');
+        });
+    }
+
+    // Intro -> Prediction
+    const btnNextL2Prediksi = document.getElementById('btn-next-l2-prediksi');
+    if(btnNextL2Prediksi) {
+        btnNextL2Prediksi.addEventListener('click', () => {
+            UIManager.showScreen('section-level2-prediction');
+        });
+    }
+
+    // Prediction -> Video
+    const btnNextL2Video = document.getElementById('btn-next-l2-video');
+    if(btnNextL2Video) {
+        btnNextL2Video.addEventListener('click', () => {
+            UIManager.showScreen('section-level2-video');
+        });
+    }
+
+    // Video -> Evaluation (copying predictions)
+    const btnSubmitL2Video = document.getElementById('btn-submit-l2-video');
+    if(btnSubmitL2Video) {
+        btnSubmitL2Video.addEventListener('click', () => {
+            document.getElementById('l2-e-p1').value = document.getElementById('l2-p-gula').value;
+            document.getElementById('l2-e-p2').value = document.getElementById('l2-p-pasir').value;
+            document.getElementById('l2-e-p3').value = document.getElementById('l2-p-minyak').value;
+            document.getElementById('l2-e-p4').value = document.getElementById('l2-p-garam').value;
+            document.getElementById('l2-e-p5').value = document.getElementById('l2-p-kopi').value;
+            
+            UIManager.showScreen('section-level2-evaluation');
+        });
+    }
+
+    // Evaluation -> Games
+    const btnSubmitL2Eval = document.getElementById('btn-submit-l2-eval');
+    if(btnSubmitL2Eval) {
+        btnSubmitL2Eval.addEventListener('click', () => {
+            UIManager.showScreen('section-level2-games');
+            
+            // Reload iframes
+            const gameSection = document.getElementById('section-level2-games');
+            const iframes = gameSection.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+                const currentSrc = iframe.src;
+                iframe.src = '';
+                iframe.src = currentSrc;
+            });
+        });
+    }
+
+    // Games -> Back to Map (Prev button)
+    const btnBackMapFromL2 = document.getElementById('btn-back-map-from-l2');
+    if(btnBackMapFromL2) {
+        btnBackMapFromL2.addEventListener('click', () => {
+            UIManager.showScreen('section-map');
+        });
+    }
+
+    // Finish Level 2
+    const btnFinishLevel2 = document.getElementById('btn-finish-level2');
+    if(btnFinishLevel2) {
+        btnFinishLevel2.addEventListener('click', () => {
+            let profile = ProgressManager.loadProfile();
+            if (!profile.completedLevels.includes(2)) {
+                profile.completedLevels.push(2);
+                profile.progress += 25; // Update progress
+                localStorage.setItem('kolusiProgress', JSON.stringify(profile));
+                UIManager.updateTopBar(profile);
+            }
+            UIManager.showScreen('section-map');
+            updateMapUI();
+            alert("Selamat! Level 2 selesai.");
+        });
+    }
+
 
     // Back to Home from Map
     const btnBackToHome = document.getElementById('btn-back-to-home');

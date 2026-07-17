@@ -736,3 +736,8 @@ body {
     }
 }
 
+/* Fix Level 2 Table Select Options */
+#section-level2-prediction select option {
+    color: #333;
+    background-color: white;
+}
