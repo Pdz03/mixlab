@@ -448,59 +448,50 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     
     // Map -> Post-Test
+    let posttestEngine;
+
     const nodePosttest = document.getElementById('node-posttest');
     if(nodePosttest) {
         nodePosttest.addEventListener('click', () => {
             const profile = ProgressManager.loadProfile() || { completedLevels: [] };
             if(profile.completedLevels.includes(3)) {
                 UIManager.showScreen('section-posttest');
-                // Use the same quizEngine but inject into posttest container, or run a new instance
-                // We'll reset questions logic for posttest
-                quizEngine.startQuiz('posttest-question', 'posttest-options', 'posttest-feedback', 'btn-next-posttest');
+                
+                try {
+                    if (!posttestEngine) {
+                        posttestEngine = new QuizEngine(window.appData.pretestQuestions, 'section-posttest', (score) => {
+                            const profile = ProgressManager.loadProfile() || { pretestScore: 0 };
+                            const preScoreRaw = profile.pretestScore || 0;
+                            const preScore = Math.round(preScoreRaw * 100) / 100;
+                            profile.posttestScore = score;
+                            
+                            let predicate = '';
+                            if (score <= 50) predicate = 'Terus semangat belajar, jangan menyerah! 🚀';
+                            else if (score <= 80) predicate = 'Kerja bagus, kamu hebat! ✨';
+                            else predicate = 'Luar biasa, kamu jenius! 🏆';
+                            
+                            const elPre = document.getElementById('compare-pretest-score');
+                            const elPost = document.getElementById('compare-posttest-score');
+                            const elPred = document.getElementById('posttest-predicate');
+                            
+                            if (elPre) elPre.textContent = preScore;
+                            if (elPost) elPost.textContent = score;
+                            if (elPred) elPred.textContent = predicate;
+                            
+                            profile.completedPosttest = true;
+                            localStorage.setItem('kolusiProgress', JSON.stringify(profile));
+                            
+                            UIManager.showScreen('section-posttest-result');
+                            updateMapUI(); 
+                        });
+                    }
+                    posttestEngine.start();
+                } catch(e) {
+                    alert("Error pada posttestEngine: " + e.message + "\n" + e.stack);
+                    console.error(e);
+                }
             } else {
                 alert("Selesaikan Level 3 terlebih dahulu!");
-            }
-        });
-    }
-
-    // Post-Test -> Result
-    const btnNextPosttest = document.getElementById('btn-next-posttest');
-    if(btnNextPosttest) {
-        btnNextPosttest.addEventListener('click', () => {
-            const result = quizEngine.nextQuestion();
-            if (result && result.finished) {
-                // Post test finished
-                const profile = ProgressManager.loadProfile() || { pretestScore: 0 };
-                const preScore = profile.pretestScore || 0;
-                const postScore = quizEngine.getScore();
-                
-                // Save posttest score
-                profile.posttestScore = postScore;
-                
-                // Determine predicate
-                let predicate = "";
-                if (postScore <= 50) {
-                    predicate = "Terus semangat belajar, jangan menyerah! 🚀";
-                } else if (postScore <= 80) {
-                    predicate = "Kerja bagus, kamu hebat! ✨";
-                } else {
-                    predicate = "Luar biasa, kamu jenius! 🏆";
-                }
-                
-                // Update UI
-                const elPre = document.getElementById('compare-pretest-score');
-                const elPost = document.getElementById('compare-posttest-score');
-                const elPred = document.getElementById('posttest-predicate');
-                
-                if (elPre) elPre.textContent = preScore;
-                if (elPost) elPost.textContent = postScore;
-                if (elPred) elPred.textContent = predicate;
-                
-                profile.completedPosttest = true;
-                localStorage.setItem('kolusiProgress', JSON.stringify(profile));
-                
-                UIManager.showScreen('section-posttest-result');
-                updateMapUI(); // Unlock reflection
             }
         });
     }

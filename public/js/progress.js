@@ -23,7 +23,7 @@ const ProgressManager = {
     savePretestScore(score) {
         const data = this.loadProfile();
         if (data) {
-            data.pretestScore = score;
+            data.pretestScore = Math.round(score * 100) / 100;
             data.progress = Math.max(data.progress, 10); // set to 10% after pretest
             localStorage.setItem('kolusiProgress', JSON.stringify(data));
         }

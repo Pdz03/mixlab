@@ -81,7 +81,8 @@ class QuizEngine {
         if (this.currentIndex < this.questions.length) {
             this.loadQuestion();
         } else {
-            this.onComplete(this.score);
+            const finalScore = Math.round(this.score * 100) / 100;
+            this.onComplete(finalScore);
         }
     }
 }
