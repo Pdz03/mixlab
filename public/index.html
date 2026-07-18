@@ -129,6 +129,9 @@
                     <svg width="100%" height="100%" style="overflow: visible;">
                         <line x1="20%" y1="80%" x2="50%" y2="50%" stroke="#fff" stroke-width="6" stroke-dasharray="12, 12" opacity="0.5"/>
                         <line x1="50%" y1="50%" x2="80%" y2="20%" stroke="#fff" stroke-width="6" stroke-dasharray="12, 12" opacity="0.5"/>
+
+                        <line x1="80%" y1="80%" x2="75%" y2="50%" stroke="#fff" stroke-width="6" stroke-dasharray="12, 12" opacity="0.5"/>
+                        <line x1="75%" y1="50%" x2="85%" y2="30%" stroke="#fff" stroke-width="6" stroke-dasharray="12, 12" opacity="0.5"/>
                     </svg>
                 </div>
                 <div class="map-node node-active" id="node-level1" style="bottom: 20%; left: 20%;">
@@ -147,6 +150,18 @@
             <div style="display: flex; gap: 20px; margin-top: 30px; justify-content: center;">
                 <button id="btn-map-back-menu" class="btn-primary" style="background-color: #e74c3c; border-color: #c0392b;">&lt; Kembali ke Menu</button>
                 <button id="btn-back-to-home" class="btn-secondary">Kembali ke Profil</button>
+
+                <!-- Post-Test Node -->
+                <div id="node-posttest" class="map-node node-locked" style="top: 50%; left: 75%;">
+                    <div class="node-icon">🔒</div>
+                    <div class="node-label" style="background: rgba(0,0,0,0.5); padding: 2px 5px; border-radius: 5px; margin-top: 5px; white-space: nowrap;">Post-Test</div>
+                </div>
+                
+                <!-- Reflection Node -->
+                <div id="node-reflection" class="map-node node-locked" style="top: 30%; left: 85%;">
+                    <div class="node-icon">🔒</div>
+                    <div class="node-label" style="background: rgba(0,0,0,0.5); padding: 2px 5px; border-radius: 5px; margin-top: 5px; white-space: nowrap;">Refleksi</div>
+                </div>
             </div>
         </section>
 
@@ -866,6 +881,167 @@
                 <button id="btn-back-l3-game" class="btn-back" style="position: static;">&larr;</button>
                 <button id="btn-finish-level3" class="btn-primary" style="background-color: #e67e22; border-color: #d35400; padding: 10px 20px; border-radius: 10px; font-size: 1.5rem;">Selesaikan Level 3</button>
             </div>
+        </section>
+
+            <!-- ========================================== -->
+        <!-- POST-TEST & REFLECTION SCREENS             -->
+        <!-- ========================================== -->
+        
+        <!-- 22. Post-Test -->
+        <section id="section-posttest" class="screen hidden" style="width: 100%; max-width: 800px;">
+            <div class="pixel-panel">
+                <h2>Post-Test: Uji Pemahaman Akhir</h2>
+                <div class="quiz-container">
+                    <div id="posttest-question" class="question-text">Memuat pertanyaan...</div>
+                    <div id="posttest-options" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <p id="posttest-feedback" class="hidden"></p>
+                    <button id="btn-next-posttest" class="btn-secondary hidden">Selanjutnya</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 23. Post-Test Result & Comparison -->
+        <section id="section-posttest-result" class="screen hidden" style="width: 100%; max-width: 900px;">
+            <div class="pixel-panel" style="text-align: center;">
+                <h1 class="mixlab-title" style="font-size: 2.5rem; margin-bottom: 20px; color: #2ecc71;">HASIL PEMBELAJARAN</h1>
+                
+                <div style="display: flex; justify-content: space-around; align-items: center; margin: 30px 0; background-color: #fcf3cf; padding: 20px; border-radius: 15px; border: 4px solid #f1c40f;">
+                    <div style="text-align: center;">
+                        <h3 style="color: #7f8c8d; margin-bottom: 10px;">Skor Pre-Test</h3>
+                        <div id="compare-pretest-score" style="font-family: 'Press Start 2P', cursive; font-size: 2.5rem; color: #95a5a6;">0</div>
+                    </div>
+                    
+                    <div style="font-size: 3rem; color: #f39c12;">&rarr;</div>
+                    
+                    <div style="text-align: center;">
+                        <h3 style="color: #27ae60; margin-bottom: 10px;">Skor Post-Test</h3>
+                        <div id="compare-posttest-score" style="font-family: 'Press Start 2P', cursive; font-size: 3.5rem; color: #2ecc71; text-shadow: 2px 2px 0 #27ae60;">0</div>
+                    </div>
+                </div>
+                
+                <div id="posttest-predicate" style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: bold; color: #e67e22; margin-bottom: 30px; background-color: white; padding: 15px; border-radius: 10px; border: 2px dashed #f39c12;">
+                    <!-- Predicate text will be inserted here -->
+                </div>
+                
+                <button id="btn-goto-reflection" class="btn-primary" style="background-color: #3498db; border-color: #2980b9; font-size: 1.2rem; padding: 15px 30px;">Lanjut ke Refleksi Belajar &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 24. Reflection Intro -->
+        <section id="section-reflection-intro" class="screen hidden" style="width: calc(100% + 40px); max-width: none; min-height: 100vh; margin: -20px; position: relative; background-color: #5dade2; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kiri" style="position: absolute; top: 10%; left: 5%; height: 120px; z-index: 5;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kanan" style="position: absolute; top: 15%; right: 10%; height: 90px; z-index: 5;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Tengah" style="position: absolute; top: 5%; left: 45%; height: 150px; z-index: 4;">
+            
+            <h1 class="mixlab-title" style="font-size: 5rem; text-align: center; color: white; text-shadow: 4px 4px 0 #2980b9, -4px -4px 0 #2980b9, 4px -4px 0 #2980b9, -4px 4px 0 #2980b9, 8px 8px 0 #1f618d; z-index: 10; margin-bottom: 10px;">
+                REFLEKSI
+            </h1>
+            <h2 style="font-family: 'Press Start 2P', cursive; font-size: 1.5rem; color: white; text-shadow: 2px 2px 0 #27ae60; text-align: center; z-index: 10;">
+                PENGALAMAN BELAJAR
+            </h2>
+            
+            <!-- Environment -->
+            <img src="assets/referensi/object/pohon2.png" alt="Pohon Kiri" style="position: absolute; bottom: 40px; left: -20px; height: 350px; z-index: 6;">
+            <img src="assets/referensi/object/pohon2.png" alt="Pohon Kanan" style="position: absolute; bottom: 40px; right: -20px; height: 350px; z-index: 6;">
+            
+            <!-- Benches -->
+            <div style="position: absolute; bottom: 70px; left: 20%; width: 150px; height: 80px; background: linear-gradient(to bottom, #d35400 10%, transparent 10%, transparent 30%, #d35400 30%, #d35400 40%, transparent 40%, transparent 60%, #d35400 60%, #d35400 70%, transparent 70%); z-index: 8; border-left: 10px solid #873600; border-right: 10px solid #873600;"></div>
+            <div style="position: absolute; bottom: 70px; right: 20%; width: 150px; height: 80px; background: linear-gradient(to bottom, #d35400 10%, transparent 10%, transparent 30%, #d35400 30%, #d35400 40%, transparent 40%, transparent 60%, #d35400 60%, #d35400 70%, transparent 70%); z-index: 8; border-left: 10px solid #873600; border-right: 10px solid #873600;"></div>
+
+            <!-- Ground -->
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 70px; background-color: #27ae60; z-index: 7;">
+                <!-- Brick pattern -->
+                <div style="width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, #f39c12 25%, transparent 25%, transparent 75%, #f39c12 75%, #f39c12), repeating-linear-gradient(45deg, #f39c12 25%, #e67e22 25%, #e67e22 75%, #f39c12 75%, #f39c12); background-position: 0 0, 10px 10px; background-size: 20px 20px;"></div>
+            </div>
+
+            <button id="btn-start-reflection" class="btn-primary" style="background-color: #e67e22; border-color: #d35400; font-size: 1.5rem; padding: 15px 30px; position: absolute; bottom: 100px; z-index: 20;">Mulai Refleksi</button>
+        </section>
+
+        <!-- 25. Reflection Form -->
+        <section id="section-reflection-form" class="screen hidden" style="width: calc(100% + 40px); max-width: none; min-height: 100vh; margin: -20px; position: relative; background-color: #5dade2; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kiri" style="position: absolute; top: 10%; left: 0; height: 120px; z-index: 5;">
+            
+            <h1 class="mixlab-title" style="font-size: 2.5rem; text-align: center; color: white; text-shadow: 2px 2px 0 #2980b9; z-index: 10; margin-bottom: 20px; margin-top: 40px;">
+                MISI PEMBELAJARAN<br>SELESAI!
+            </h1>
+
+            <div style="display: flex; gap: 20px; align-items: flex-end; position: relative; z-index: 10; width: 100%; max-width: 1000px;">
+                <img src="assets/referensi/object/anak2.png" alt="Anak-anak" style="height: 350px; z-index: 12; margin-bottom: 20px;">
+                
+                <div style="background-color: white; border: 8px solid #27ae60; border-radius: 20px; padding: 30px; flex: 1; margin-bottom: 60px; box-shadow: 5px 5px 0 #1e8449;">
+                    <div class="essay-item" style="margin-bottom: 20px;">
+                        <label style="color: #27ae60; font-family: 'Inter', sans-serif; font-weight: bold; margin-bottom: 5px; display: block;">1. Hari ini saya belajar bahwa ...</label>
+                        <textarea id="ref-q1" class="essay-input" placeholder="..." style="min-height: 50px; border-color: #a9dfbf;"></textarea>
+                    </div>
+                    <div class="essay-item" style="margin-bottom: 20px;">
+                        <label style="color: #27ae60; font-family: 'Inter', sans-serif; font-weight: bold; margin-bottom: 5px; display: block;">2. Sekarang saya sudah dapat ....</label>
+                        <textarea id="ref-q2" class="essay-input" placeholder="..." style="min-height: 50px; border-color: #a9dfbf;"></textarea>
+                    </div>
+                    <div class="essay-item" style="margin-bottom: 20px;">
+                        <label style="color: #27ae60; font-family: 'Inter', sans-serif; font-weight: bold; margin-bottom: 5px; display: block;">3. Selanjutnya saya ingin mempelajari ....</label>
+                        <textarea id="ref-q3" class="essay-input" placeholder="..." style="min-height: 50px; border-color: #a9dfbf;"></textarea>
+                    </div>
+                    
+                    <div class="essay-item" style="margin-bottom: 20px; text-align: center;">
+                        <label style="color: #2980b9; font-family: 'Inter', sans-serif; font-weight: bold; margin-bottom: 10px; display: block;">4. Seberapa puaskah kamu dengan pengalaman belajar hari ini?</label>
+                        <div class="rating-stars" style="font-size: 3rem; color: #bdc3c7; cursor: pointer; display: flex; justify-content: center; gap: 10px;">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" id="ref-rating" value="0">
+                    </div>
+
+                    <button id="btn-submit-reflection" class="btn-primary" style="width: 100%; margin-top: 10px; background-color: #bfff00; color: #27ae60; border: none; font-family: 'Inter', sans-serif; font-weight: bold; font-size: 1.2rem;">Submit</button>
+                </div>
+            </div>
+
+            <!-- Ground -->
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 70px; background-color: #27ae60; z-index: 7;">
+                <!-- Brick pattern -->
+                <div style="width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, #f39c12 25%, transparent 25%, transparent 75%, #f39c12 75%, #f39c12), repeating-linear-gradient(45deg, #f39c12 25%, #e67e22 25%, #e67e22 75%, #f39c12 75%, #f39c12); background-position: 0 0, 10px 10px; background-size: 20px 20px;"></div>
+            </div>
+            <!-- Benches background -->
+            <div style="position: absolute; bottom: 70px; left: 30%; width: 250px; height: 80px; background: linear-gradient(to bottom, #d35400 10%, transparent 10%, transparent 30%, #d35400 30%, #d35400 40%, transparent 40%, transparent 60%, #d35400 60%, #d35400 70%, transparent 70%); z-index: 8; border-left: 10px solid #873600; border-right: 10px solid #873600; opacity: 0.8;"></div>
+        </section>
+
+        <!-- 26. Thank You Screen -->
+        <section id="section-thankyou" class="screen hidden" style="width: calc(100% + 40px); max-width: none; min-height: 100vh; margin: -20px; position: relative; background-color: #5dade2; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kiri" style="position: absolute; top: 10%; left: 0; height: 120px; z-index: 5;">
+            <img src="assets/referensi/object/MIXLAB.png" alt="Awan Kanan" style="position: absolute; top: 20%; right: 5%; height: 80px; z-index: 5;">
+            
+            <h1 class="mixlab-title" style="font-size: 6rem; text-align: center; color: white; text-shadow: 4px 4px 0 #2980b9, -4px -4px 0 #2980b9, 4px -4px 0 #2980b9, -4px 4px 0 #2980b9, 8px 8px 0 #1f618d; z-index: 10; margin-bottom: 30px; letter-spacing: 5px;">
+                THANK<br>YOU
+            </h1>
+
+            <div style="background-color: transparent; max-width: 800px; text-align: center; position: relative; z-index: 10; padding: 20px;">
+                <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.8; color: white; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); margin-bottom: 15px;">
+                    Selamat <span id="ty-name" style="color: #f1c40f;">[Nama]</span> dari kelas <span id="ty-class" style="color: #f1c40f;">[Kelas]</span> (Absen <span id="ty-absen" style="color: #f1c40f;">[Absen]</span>)! Kamu telah menyelesaikan asesmen awal, tiga level pembelajaran, asesmen akhir, dan refleksi. Sekarang kamu telah mengenal unsur, senyawa, campuran, campuran homogen dan heterogen, larutan, koloid, suspensi, serta efek Tyndall.
+                </p>
+                <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.8; color: white; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    Ingatlah bahwa IPA tidak hanya ditemukan di dalam buku. Berbagai konsep IPA dapat kamu temukan pada makanan, minuman, udara, kabut, dan benda-benda yang ada di sekitarmu. Teruslah mengamati, bertanya, mencoba, dan menemukan jawabannya!
+                </p>
+            </div>
+            
+            <!-- Environment -->
+            <img src="assets/referensi/object/pohon.png" alt="Pohon Kiri" style="position: absolute; bottom: 10px; left: -20px; height: 350px; z-index: 6;">
+            <img src="assets/referensi/object/pohon.png" alt="Pohon Kanan" style="position: absolute; bottom: 10px; right: -20px; height: 350px; z-index: 6;">
+            
+            <img src="assets/referensi/object/sunflower.png" alt="Bunga 1" style="position: absolute; bottom: 20px; left: 30%; height: 100px; z-index: 8;">
+            <img src="assets/referensi/object/sunflower.png" alt="Bunga 2" style="position: absolute; bottom: 20px; left: 40%; height: 80px; z-index: 8;">
+            <img src="assets/referensi/object/sunflower.png" alt="Bunga 3" style="position: absolute; bottom: 20px; right: 35%; height: 120px; z-index: 8;">
+            <img src="assets/referensi/object/sunflower.png" alt="Bunga 4" style="position: absolute; bottom: 20px; right: 28%; height: 90px; z-index: 8;">
+
+            <!-- Ground -->
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 20px; background-color: #1e8449; z-index: 7;"></div>
+            
+            <button id="btn-finish-all" class="btn-primary" style="margin-top: 20px; background-color: #27ae60; border-color: #1e8449; position: relative; z-index: 20;">Kembali ke Halaman Awal</button>
         </section>
 
     </main>
