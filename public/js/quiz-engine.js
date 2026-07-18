@@ -7,13 +7,23 @@ class QuizEngine {
         this.score = 0;
         this.isAnswering = false;
         
-        this.questionEl = document.getElementById('pretest-question');
-        this.optionsEl = document.getElementById('pretest-options');
-        this.feedbackEl = document.getElementById('pretest-feedback');
-        this.nextBtn = document.getElementById('btn-next-pretest');
-        this.counterEl = document.getElementById('pretest-counter');
+        
+        const prefix = containerId.replace('section-', '');
+        this.questionEl = document.getElementById(prefix + '-question');
+        this.optionsEl = document.getElementById(prefix + '-options');
+        this.feedbackEl = document.getElementById(prefix + '-feedback');
+        this.nextBtn = document.getElementById('btn-next-' + prefix);
+        this.counterEl = document.getElementById(prefix + '-counter');
+    
 
-        this.nextBtn.addEventListener('click', () => this.nextQuestion());
+        if (this.nextBtn) {
+            const newBtn = this.nextBtn.cloneNode(true);
+            if (this.nextBtn.parentNode) {
+                this.nextBtn.parentNode.replaceChild(newBtn, this.nextBtn);
+            }
+            this.nextBtn = newBtn;
+            this.nextBtn.addEventListener('click', () => this.nextQuestion());
+        }
     }
 
     start() {
@@ -29,7 +39,9 @@ class QuizEngine {
         this.optionsEl.innerHTML = '';
         
         const q = this.questions[this.currentIndex];
-        this.counterEl.textContent = `Soal ${this.currentIndex + 1} / ${this.questions.length}`;
+        if (this.counterEl) {
+            this.counterEl.textContent = `Soal ${this.currentIndex + 1} / ${this.questions.length}`;
+        }
         this.questionEl.textContent = q.question;
 
         q.options.forEach((opt, index) => {
